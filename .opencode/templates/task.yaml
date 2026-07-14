@@ -1,0 +1,54 @@
+schema_version: 2
+task_id: T01
+feature: feature-slug
+title: concise task title
+status: ready
+recommended_command: /develop-local-deepseek
+
+base_branch: main
+branch: agent/T01-task-slug
+worktree: .worktrees/T01-task-slug
+
+execution:
+  mode: manual | parallel-local-worktree
+  parallel_group: G1
+  parallel_safe: true
+
+depends_on: []
+
+context:
+  architecture: >
+    Relevant context only.
+  interfaces: []
+  assumptions: []
+
+coordination:
+  owned_paths: []
+  shared_read_only_paths: []
+  frozen_interfaces: []
+
+scope:
+  allowed_paths: []
+  forbidden_paths:
+    - .opencode/**
+    - AGENTS.md
+    - opencode.jsonc
+
+requirements: []
+acceptance_criteria: []
+
+verification:
+  baseline: []
+  final:
+    - git diff --check
+    - git status --short
+    - git rev-parse HEAD
+
+deliverables:
+  - implementation
+  - tests
+  - pushed branch
+  - exact commit SHA
+  - structured completion report
+
+blockers: []
