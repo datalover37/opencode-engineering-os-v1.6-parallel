@@ -1,0 +1,78 @@
+schema_version: 2
+task_id: T02
+feature: python-utility-package
+title: Implement formatter utility module
+status: ready
+recommended_command: /develop-local-glm
+
+base_branch: main
+branch: agent/T02-formatter
+worktree: .worktrees/T02-formatter
+
+execution:
+  mode: parallel-local-worktree
+  parallel_group: G1
+  parallel_safe: true
+
+depends_on: []
+
+context:
+  architecture: >
+    Add a self-contained formatting utility module under src with matching
+    unittest coverage under tests. This task must not depend on calculator code
+    or repo-wide Python packaging changes.
+  interfaces:
+    - "Create src/formatter.py exporting normalize_whitespace(text), title_case(text), and format_currency(value)."
+    - "Create tests/test_formatter.py covering whitespace normalization, title-casing, and currency formatting."
+  assumptions:
+    - "Only src/formatter.py and tests/test_formatter.py may be edited."
+    - "Tests must stay runnable from the repository root via python3 -m unittest discover -s tests -v."
+    - "format_currency(value) should render US-style dollars with two decimal places, e.g. $12.30."
+
+coordination:
+  owned_paths:
+    - src/formatter.py
+    - tests/test_formatter.py
+  shared_read_only_paths: []
+  frozen_interfaces:
+    - "Repository-level verification command: python3 -m unittest discover -s tests -v"
+
+scope:
+  allowed_paths:
+    - src/formatter.py
+    - tests/test_formatter.py
+  forbidden_paths:
+    - src/calculator.py
+    - tests/test_calculator.py
+    - .opencode/**
+    - AGENTS.md
+    - opencode.jsonc
+
+requirements:
+  - "Implement a small formatting utility module in src/formatter.py."
+  - "Expose exactly the public functions normalize_whitespace, title_case, and format_currency."
+  - "Cover formatting behavior in unittest-based tests, including whitespace collapsing and currency rendering."
+  - "Do not edit calculator-owned files or any repository configuration."
+
+acceptance_criteria:
+  - "src/formatter.py exists and defines normalize_whitespace, title_case, and format_currency."
+  - "format_currency(value) returns a dollar-formatted string with two decimal places."
+  - "tests/test_formatter.py exists and exercises the formatter public API with unittest."
+  - "python3 -m unittest discover -s tests -v passes with the formatter task changes applied."
+
+verification:
+  baseline: []
+  final:
+    - python3 -m unittest discover -s tests -v
+    - git diff --check
+    - git status --short
+    - git rev-parse HEAD
+
+deliverables:
+  - implementation in src/formatter.py
+  - tests in tests/test_formatter.py
+  - pushed branch
+  - exact commit SHA
+  - structured completion report
+
+blockers: []

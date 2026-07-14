@@ -1,7 +1,7 @@
 ---
 description: Execute one task in the current pre-created worktree using the configured DeepSeek model.
 agent: developer-local
-model: REPLACE_DEEPSEEK_MODEL_ID
+model: opencode/deepseek-v4-flash-free
 subtask: true
 ---
 

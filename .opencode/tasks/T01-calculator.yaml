@@ -1,0 +1,78 @@
+schema_version: 2
+task_id: T01
+feature: python-utility-package
+title: Implement calculator utility module
+status: ready
+recommended_command: /develop-local-deepseek
+
+base_branch: main
+branch: agent/T01-calculator
+worktree: .worktrees/T01-calculator
+
+execution:
+  mode: parallel-local-worktree
+  parallel_group: G1
+  parallel_safe: true
+
+depends_on: []
+
+context:
+  architecture: >
+    Add a self-contained arithmetic utility module under src with matching
+    unittest coverage under tests. This task must not depend on formatter code
+    or repo-wide Python packaging changes.
+  interfaces:
+    - "Create src/calculator.py exporting add(a, b), subtract(a, b), multiply(a, b), and divide(a, b)."
+    - "Create tests/test_calculator.py covering normal arithmetic results and divide-by-zero behavior."
+  assumptions:
+    - "Only src/calculator.py and tests/test_calculator.py may be edited."
+    - "Tests must stay runnable from the repository root via python3 -m unittest discover -s tests -v."
+    - "divide(a, b) should raise ZeroDivisionError when b == 0."
+
+coordination:
+  owned_paths:
+    - src/calculator.py
+    - tests/test_calculator.py
+  shared_read_only_paths: []
+  frozen_interfaces:
+    - "Repository-level verification command: python3 -m unittest discover -s tests -v"
+
+scope:
+  allowed_paths:
+    - src/calculator.py
+    - tests/test_calculator.py
+  forbidden_paths:
+    - src/formatter.py
+    - tests/test_formatter.py
+    - .opencode/**
+    - AGENTS.md
+    - opencode.jsonc
+
+requirements:
+  - "Implement a small arithmetic utility module in src/calculator.py."
+  - "Expose exactly the public functions add, subtract, multiply, and divide."
+  - "Cover expected arithmetic behavior and zero-division handling in unittest-based tests."
+  - "Do not edit formatter-owned files or any repository configuration."
+
+acceptance_criteria:
+  - "src/calculator.py exists and defines add, subtract, multiply, and divide."
+  - "divide(a, b) raises ZeroDivisionError for a zero divisor."
+  - "tests/test_calculator.py exists and exercises the calculator public API with unittest."
+  - "python3 -m unittest discover -s tests -v passes with the calculator task changes applied."
+
+verification:
+  baseline: []
+  final:
+    - python3 -m unittest discover -s tests -v
+    - git diff --check
+    - git status --short
+    - git rev-parse HEAD
+
+deliverables:
+  - implementation in src/calculator.py
+  - tests in tests/test_calculator.py
+  - pushed branch
+  - exact commit SHA
+  - structured completion report
+
+blockers: []

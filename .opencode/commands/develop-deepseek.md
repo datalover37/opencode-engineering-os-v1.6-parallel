@@ -2,7 +2,7 @@
 description: Execute one task with the general developer using the configured DeepSeek model.
 agent: developer
 subtask: true
-model: REPLACE_DEEPSEEK_MODEL_ID
+model: opencode/deepseek-v4-flash-free
 ---
 
 Execute one task contract through the full worktree delivery workflow.

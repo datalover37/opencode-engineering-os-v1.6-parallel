@@ -1,7 +1,7 @@
 ---
 description: Execute one task in the current pre-created worktree using the configured GLM model.
 agent: developer-local
-model: REPLACE_GLM_MODEL_ID
+model: opencode/big-pickle
 subtask: true
 ---
 

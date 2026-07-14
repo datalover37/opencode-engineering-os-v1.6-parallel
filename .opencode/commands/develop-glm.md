@@ -2,7 +2,7 @@
 description: Execute one task with the general developer using the configured GLM model.
 agent: developer
 subtask: true
-model: REPLACE_GLM_MODEL_ID
+model: opencode/big-pickle
 ---
 
 Execute one task contract through the full worktree delivery workflow.
