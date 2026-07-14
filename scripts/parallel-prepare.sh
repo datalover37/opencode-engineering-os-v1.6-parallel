@@ -41,9 +41,22 @@ if git remote get-url origin >/dev/null 2>&1; then
   git fetch origin --prune
 fi
 
-declare -A seen_branches=()
-declare -A seen_worktrees=()
+# macOS ships Bash 3.2, which supports indexed arrays but not associative
+# arrays (`declare -A`). Keep duplicate tracking in newline-delimited strings
+# so the script works with the system Bash as well as newer Bash versions.
+seen_branches=$'\n'
+seen_worktrees=$'\n'
 launches=()
+
+contains_line() {
+  local haystack=$1
+  local needle=$2
+
+  case "$haystack" in
+    *$'\n'"$needle"$'\n'*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
 
 for task in "$@"; do
   if [[ ! -f "$task" ]]; then
@@ -81,16 +94,16 @@ for task in "$@"; do
     exit 1
   fi
 
-  if [[ -n ${seen_branches[$branch]:-} ]]; then
+  if contains_line "$seen_branches" "$branch"; then
     echo "ERROR: duplicate branch across tasks: $branch" >&2
     exit 1
   fi
-  if [[ -n ${seen_worktrees[$worktree]:-} ]]; then
+  if contains_line "$seen_worktrees" "$worktree"; then
     echo "ERROR: duplicate worktree across tasks: $worktree" >&2
     exit 1
   fi
-  seen_branches[$branch]=1
-  seen_worktrees[$worktree]=1
+  seen_branches="${seen_branches}${branch}"$'\n'
+  seen_worktrees="${seen_worktrees}${worktree}"$'\n'
 
   base_ref=$base_branch
   if git show-ref --verify --quiet "refs/remotes/origin/$base_branch"; then

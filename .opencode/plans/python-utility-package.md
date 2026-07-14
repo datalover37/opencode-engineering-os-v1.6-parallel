@@ -1,4 +1,4 @@
-# Python Utility Package Implementation Plan
+.# Python Utility Package Implementation Plan
 
 Goal: add two independent Python utility modules under `src/` with matching `unittest` coverage under `tests/`.
 
